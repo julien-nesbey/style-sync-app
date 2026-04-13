@@ -1,50 +1,41 @@
-# Welcome to your Expo app 👋
+# Style-Sync Frontend (Interface)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Expo + TypeScript mobile interface for the Style-Sync ecosystem.
 
-## Get started
+## Stack
 
-1. Install dependencies
+- React Native + Expo
+- Styled Components for design system styling
+- Moti for smooth transitions
+- react-native-chart-kit for analytics charts
 
-   ```bash
-   npm install
-   ```
+## 2026 UI Direction
 
-2. Start the app
+- Dark-mode first visual language
+- Bento-grid closet presentation
+- Glassmorphism cards (frosted transparency + subtle borders)
+- Animated weather and analytics blocks
+- Accessibility-first `Color Blind Mode` toggle for readable color names
 
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Run
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Backend Connection
 
-## Learn more
+Set your backend URL for weather synchronization:
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+export EXPO_PUBLIC_API_URL="http://localhost:8000"
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+`App.tsx` fetches weather guidance from `/api/weather/recommendation` and updates the daily suggestion header.
 
-## Join the community
+## Key Files
 
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- `App.tsx`: Navigation structure and two core screens (`Closet`, `Analytics`)
+- `components/ClosetItem.tsx`: Digital closet tile with accessibility-aware color rendering
+- `components/WeatherHeader.tsx`: Weather-sync suggestion card powered by backend data
